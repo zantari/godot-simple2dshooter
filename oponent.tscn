@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://dtvjbe5gjkaf4"]
+
+[ext_resource type="Script" uid="uid://cny8fq16wqfg1" path="res://oponent.gd" id="1_wmdy0"]
+[ext_resource type="Texture2D" uid="uid://bdoixeen440b2" path="res://onlyBRAINLOGO.png" id="2_igotw"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fwsgk"]
+radius = 39.0
+height = 82.0
+
+[node name="Oponent" type="CharacterBody2D" groups=["Oponent"]]
+script = ExtResource("1_wmdy0")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(3.8146973e-06, 9.536743e-07)
+scale = Vector2(0.43674695, 0.33620688)
+texture = ExtResource("2_igotw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_fwsgk")

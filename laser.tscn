@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://bgw5h08xlsv48"]
+
+[ext_resource type="Script" uid="uid://hn1ipnu1n7k4" path="res://laser.gd" id="1_6vqwg"]
+[ext_resource type="Texture2D" uid="uid://bvrvjgqq8clsp" path="res://mozg.png" id="1_fn5yt"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6vqwg"]
+radius = 13.0
+height = 64.0
+
+[node name="laser" type="Area2D"]
+script = ExtResource("1_6vqwg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(1, 1)
+scale = Vector2(0.4, 1)
+texture = ExtResource("1_fn5yt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(2, 0)
+shape = SubResource("CapsuleShape2D_6vqwg")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

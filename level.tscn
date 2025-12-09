@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://dvee0merabe2p"]
+
+[ext_resource type="PackedScene" uid="uid://doucyc7yewk46" path="res://player.tscn" id="1_u52ul"]
+[ext_resource type="Script" uid="uid://bjpo1pgya24r7" path="res://level.gd" id="1_vonw3"]
+[ext_resource type="PackedScene" uid="uid://dtvjbe5gjkaf4" path="res://oponent.tscn" id="3_oi3di"]
+[ext_resource type="PackedScene" uid="uid://b6dbj4mxjesai" path="res://ui.tscn" id="4_0b4ue"]
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_vonw3")
+
+[node name="Player" parent="." instance=ExtResource("1_u52ul")]
+position = Vector2(563, 574)
+
+[node name="lasers" type="Node2D" parent="."]
+
+[node name="Oponents" type="Node2D" parent="."]
+
+[node name="MeteorTimer" type="Timer" parent="Oponents"]
+autostart = true
+
+[node name="Oponent" parent="." instance=ExtResource("3_oi3di")]
+position = Vector2(557, 42)
+
+[node name="UI" parent="." instance=ExtResource("4_0b4ue")]
+
+[connection signal="laser" from="Player" to="." method="_on_player_laser"]
+[connection signal="timeout" from="Oponents/MeteorTimer" to="." method="_on_meteor_timer_timeout"]
